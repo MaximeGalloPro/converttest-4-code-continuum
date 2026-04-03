@@ -1,0 +1,5 @@
+{"ts":1775224664872,"type":"run_started","agentType":"verifier-User","name":"maeva"}
+{"ts":1775224664872,"type":"assistant_text","text":"Running tests for entity User: /output/test/models/user.spec.ts"}
+{"ts":1775224664872,"type":"tool_use","tool":"Bash","input":{"command":"npx tsc --noEmit"}}
+{"ts":1775224664884,"type":"error","error":"Docker containers are not running. Run \"docker compose -f ./output/docker-compose.yml up -d\" from the host machine."}
+{"ts":1775224664885,"type":"run_completed","status":"failed","summary":"Docker containers are not running. Run \"docker compose -f ./output/docker-compose.yml up -d\" from the host machine.","durationMs":13}

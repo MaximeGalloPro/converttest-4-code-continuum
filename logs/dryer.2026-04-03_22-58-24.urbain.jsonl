@@ -1,0 +1,6 @@
+{"ts":1775257104589,"type":"run_started","agentType":"dryer","name":"urbain"}
+{"ts":1775257104591,"type":"assistant_text","text":"Found 25 source files to analyze"}
+{"ts":1775257104593,"type":"tool_use","tool":"query","input":{"prompt":"Tu es un expert en refactoring et en principes DRY (Don't Repeat Yourself).\n\nAnalyse les fichiers source suivants d'un projet NestJS et identifie:\n\n1. **Code dupliqué** - Blocs de code identiques ou t..."}}
+{"ts":1775257169160,"type":"assistant_text","text":"# Rapport d'analyse DRY — Projet NestJS\n\n---\n\n## 🔴 Problème 1 — Type `AuthenticatedRequest` dupliqué\n\n**Fichiers concernés :**\n- `src/admin/blog/blog.controller.ts` — lignes 19–21\n- `src/blog/blog.controller.ts` — lignes 16–18\n\n**Code dupliqué :**\n```typescript\n// Dans les DEUX fichiers, définition identique :\ntype AuthenticatedRequest = Request & {\n  user: { id: number; username: string; roles: string[] }\n}\n```\n\n**Refactoring suggéré — créer `src/auth/auth.types.ts` :**\n```typescript\n// src/au"}
+{"ts":1775257169751,"type":"assistant_text","text":"Report written to /output/dry-hints.md"}
+{"ts":1775257169752,"type":"run_completed","status":"success","summary":"Found DRY hints in 25 files","durationMs":65163}

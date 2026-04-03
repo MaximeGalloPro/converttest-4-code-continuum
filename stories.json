@@ -1,0 +1,385 @@
+{
+  "generated_at": "2026-04-03T09:49:58.153Z",
+  "generated_by": "story-teller",
+  "domains": [
+    {
+      "name": "post-management",
+      "display_name": "Gestion des articles",
+      "stories": [
+        {
+          "id": "story-controller-AdminBlogController",
+          "title": "Administrer les articles du blog",
+          "persona": "administrateur",
+          "action": "lister, créer, consulter, modifier et supprimer les articles du blog",
+          "benefit": "gérer l'intégralité du contenu éditorial de la plateforme",
+          "source": {
+            "type": "controller",
+            "name": "Admin\\BlogController",
+            "source_file": "/input/src/AppBundle/Controller/Admin/BlogController.php"
+          },
+          "test_files": [
+            "/output/test/admin/blog.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "GET /admin/post/ retourne la liste des articles de l'utilisateur courant (routes admin_index et admin_post_index)",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "GET /admin/post/new affiche le formulaire de création d'un nouvel article",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "POST /admin/post/new soumet et persiste un nouvel article",
+              "implemented": false
+            },
+            {
+              "id": "ac-004",
+              "description": "GET /admin/post/{id} affiche le détail d'un article existant",
+              "implemented": false
+            },
+            {
+              "id": "ac-005",
+              "description": "GET /admin/post/{id}/edit affiche le formulaire de modification d'un article",
+              "implemented": false
+            },
+            {
+              "id": "ac-006",
+              "description": "POST /admin/post/{id}/edit soumet et persiste les modifications d'un article",
+              "implemented": false
+            },
+            {
+              "id": "ac-007",
+              "description": "POST /admin/post/{id}/delete supprime un article avec validation du jeton CSRF",
+              "implemented": false
+            },
+            {
+              "id": "ac-008",
+              "description": "Toutes les routes de ce contrôleur sont protégées et nécessitent le rôle ROLE_ADMIN",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "high",
+          "feedback_history": []
+        },
+        {
+          "id": "story-entity-Post",
+          "title": "Valider et structurer les articles",
+          "persona": "administrateur",
+          "action": "créer et modifier des articles avec un titre, un résumé, un contenu et des tags",
+          "benefit": "garantir la cohérence et la qualité des données éditoriales publiées",
+          "source": {
+            "type": "entity",
+            "name": "Post",
+            "source_file": "/input/src/AppBundle/Entity/Post.php"
+          },
+          "test_files": [
+            "/output/test/models/post.spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-009",
+              "description": "Le titre (title) est obligatoire et ne peut pas être vide",
+              "implemented": false
+            },
+            {
+              "id": "ac-010",
+              "description": "Le résumé (summary) est obligatoire et ne peut pas être vide",
+              "implemented": false
+            },
+            {
+              "id": "ac-011",
+              "description": "Le contenu (content) est obligatoire et ne peut pas être vide",
+              "implemented": false
+            },
+            {
+              "id": "ac-012",
+              "description": "Le contenu (content) doit contenir au minimum 10 caractères",
+              "implemented": false
+            },
+            {
+              "id": "ac-013",
+              "description": "La date de publication (publishedAt) doit être une valeur datetime valide",
+              "implemented": false
+            },
+            {
+              "id": "ac-014",
+              "description": "Un article ne peut pas être associé à plus de 4 tags",
+              "implemented": false
+            },
+            {
+              "id": "ac-015",
+              "description": "Un article doit obligatoirement être associé à un auteur (relation ManyToOne vers User, non nullable)",
+              "implemented": false
+            },
+            {
+              "id": "ac-016",
+              "description": "Un article peut posséder plusieurs commentaires (relation OneToMany vers Comment, avec suppression en cascade des orphelins)",
+              "implemented": false
+            },
+            {
+              "id": "ac-017",
+              "description": "Un article peut être associé à plusieurs tags (relation ManyToMany vers Tag, avec cascade persist)",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "high",
+          "feedback_history": []
+        },
+        {
+          "id": "story-entity-Tag",
+          "title": "Gérer les tags de catégorisation",
+          "persona": "administrateur",
+          "action": "créer et utiliser des tags uniques pour catégoriser les articles",
+          "benefit": "organiser et filtrer le contenu du blog par thématiques",
+          "source": {
+            "type": "entity",
+            "name": "Tag",
+            "source_file": "/input/src/AppBundle/Entity/Tag.php"
+          },
+          "test_files": [
+            "/output/test/models/tag.spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-018",
+              "description": "Le nom (name) d'un tag doit être unique dans la base de données",
+              "implemented": false
+            },
+            {
+              "id": "ac-019",
+              "description": "Un tag doit être correctement sérialisable en JSON (implémentation de JsonSerializable)",
+              "implemented": false
+            },
+            {
+              "id": "ac-020",
+              "description": "Un tag doit retourner son nom lors d'une conversion en chaîne de caractères (méthode __toString)",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        }
+      ]
+    },
+    {
+      "name": "blog-comments",
+      "display_name": "Blog public et commentaires",
+      "stories": [
+        {
+          "id": "story-controller-BlogController",
+          "title": "Consulter le blog et poster des commentaires",
+          "persona": "visiteur",
+          "action": "parcourir les articles publiés, accéder au flux RSS et soumettre des commentaires",
+          "benefit": "lire le contenu du blog et interagir avec la communauté",
+          "source": {
+            "type": "controller",
+            "name": "BlogController",
+            "source_file": "/input/src/AppBundle/Controller/BlogController.php"
+          },
+          "test_files": [
+            "/output/test/blog.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-021",
+              "description": "GET /blog/ retourne la liste paginée des articles au format HTML",
+              "implemented": false
+            },
+            {
+              "id": "ac-022",
+              "description": "GET /blog/rss.xml retourne la liste des articles au format RSS",
+              "implemented": false
+            },
+            {
+              "id": "ac-023",
+              "description": "GET /blog/page/{page} retourne la page demandée de la liste des articles",
+              "implemented": false
+            },
+            {
+              "id": "ac-024",
+              "description": "GET /blog/posts/{slug} affiche le détail d'un article identifié par son slug",
+              "implemented": false
+            },
+            {
+              "id": "ac-025",
+              "description": "POST /blog/comment/{postSlug}/new soumet un nouveau commentaire sur un article (utilisateur authentifié requis)",
+              "implemented": false
+            },
+            {
+              "id": "ac-026",
+              "description": "La soumission d'un commentaire déclenche une détection de spam avant persistance",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "medium",
+          "feedback_history": []
+        },
+        {
+          "id": "story-entity-Comment",
+          "title": "Valider et structurer les commentaires",
+          "persona": "utilisateur authentifié",
+          "action": "rédiger et soumettre un commentaire sur un article",
+          "benefit": "contribuer à la discussion tout en garantissant la qualité et la légitimité du contenu",
+          "source": {
+            "type": "entity",
+            "name": "Comment",
+            "source_file": "/input/src/AppBundle/Entity/Comment.php"
+          },
+          "test_files": [
+            "/output/test/models/comment.spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-027",
+              "description": "Le contenu (content) est obligatoire et ne peut pas être vide",
+              "implemented": false
+            },
+            {
+              "id": "ac-028",
+              "description": "Le contenu (content) doit contenir entre 5 et 10 000 caractères",
+              "implemented": false
+            },
+            {
+              "id": "ac-029",
+              "description": "La date de publication (publishedAt) doit être une valeur datetime valide",
+              "implemented": false
+            },
+            {
+              "id": "ac-030",
+              "description": "Le commentaire doit passer la validation anti-spam : le contenu ne doit pas contenir le caractère '@' (isLegitComment = true)",
+              "implemented": false
+            },
+            {
+              "id": "ac-031",
+              "description": "Un commentaire doit obligatoirement être rattaché à un article (relation ManyToOne vers Post, non nullable)",
+              "implemented": false
+            },
+            {
+              "id": "ac-032",
+              "description": "Un commentaire doit obligatoirement être rattaché à un auteur (relation ManyToOne vers User, non nullable)",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "medium",
+          "feedback_history": []
+        }
+      ]
+    },
+    {
+      "name": "auth-users",
+      "display_name": "Authentification et utilisateurs",
+      "stories": [
+        {
+          "id": "story-controller-SecurityController",
+          "title": "Se connecter et se déconnecter de la plateforme",
+          "persona": "utilisateur",
+          "action": "accéder au formulaire de connexion et déclencher la déconnexion",
+          "benefit": "accéder de manière sécurisée aux fonctionnalités protégées de la plateforme",
+          "source": {
+            "type": "controller",
+            "name": "SecurityController",
+            "source_file": "/input/src/AppBundle/Controller/SecurityController.php"
+          },
+          "test_files": [
+            "/output/test/security.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-033",
+              "description": "GET /login affiche le formulaire de connexion avec le dernier nom d'utilisateur utilisé pré-rempli",
+              "implemented": false
+            },
+            {
+              "id": "ac-034",
+              "description": "GET /login affiche les messages d'erreur d'authentification le cas échéant",
+              "implemented": false
+            },
+            {
+              "id": "ac-035",
+              "description": "GET /logout déclenche la déconnexion et redirige l'utilisateur (géré par le pare-feu de sécurité Symfony)",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        },
+        {
+          "id": "story-entity-User",
+          "title": "Valider et gérer les comptes utilisateurs",
+          "persona": "utilisateur",
+          "action": "créer un compte avec un nom complet, un identifiant unique, un email et un mot de passe",
+          "benefit": "disposer d'une identité sécurisée et unique pour accéder aux fonctionnalités de la plateforme",
+          "source": {
+            "type": "entity",
+            "name": "User",
+            "source_file": "/input/src/AppBundle/Entity/User.php"
+          },
+          "test_files": [
+            "/output/test/models/user.spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-036",
+              "description": "Le nom complet (fullName) est obligatoire et ne peut pas être vide",
+              "implemented": false
+            },
+            {
+              "id": "ac-037",
+              "description": "Le nom d'utilisateur (username) est obligatoire et ne peut pas être vide",
+              "implemented": false
+            },
+            {
+              "id": "ac-038",
+              "description": "Le nom d'utilisateur (username) doit être unique dans la base de données",
+              "implemented": false
+            },
+            {
+              "id": "ac-039",
+              "description": "L'adresse email (email) est obligatoire et ne peut pas être vide",
+              "implemented": false
+            },
+            {
+              "id": "ac-040",
+              "description": "L'adresse email (email) doit être unique dans la base de données",
+              "implemented": false
+            },
+            {
+              "id": "ac-041",
+              "description": "Le mot de passe (password) est obligatoire et ne peut pas être vide",
+              "implemented": false
+            },
+            {
+              "id": "ac-042",
+              "description": "Si aucun rôle n'est défini, le rôle ROLE_USER est attribué par défaut",
+              "implemented": false
+            },
+            {
+              "id": "ac-043",
+              "description": "La méthode getSalt() doit retourner null (conformité UserInterface Symfony)",
+              "implemented": false
+            },
+            {
+              "id": "ac-044",
+              "description": "La méthode eraseCredentials() doit s'exécuter sans erreur (conformité UserInterface Symfony)",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "medium",
+          "feedback_history": []
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_stories": 7,
+    "by_status": {
+      "pending": 7,
+      "in_progress": 0,
+      "done": 0
+    }
+  }
+}

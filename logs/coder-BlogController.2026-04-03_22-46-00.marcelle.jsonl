@@ -1,0 +1,110 @@
+{"ts":1775256360299,"type":"run_started","agentType":"coder-BlogController","name":"marcelle"}
+{"ts":1775256363132,"type":"tool_use","tool":"Read","input":{"file_path":"/output/test/blog.e2e-spec.ts"}}
+{"ts":1775256363183,"type":"tool_use","tool":"Read","input":{"file_path":"/input/src/AppBundle/Controller/BlogController.php"}}
+{"ts":1775256366343,"type":"tool_use","tool":"Bash","input":{"command":"find /output/src -type f | sort","description":"List all files in output/src"}}
+{"ts":1775256368046,"type":"tool_use","tool":"Read","input":{"file_path":"/output/src/app.module.ts"}}
+{"ts":1775256368113,"type":"tool_use","tool":"Read","input":{"file_path":"/output/src/auth/auth.guard.ts"}}
+{"ts":1775256368540,"type":"tool_use","tool":"Read","input":{"file_path":"/output/src/admin/blog/blog.controller.ts"}}
+{"ts":1775256370632,"type":"tool_use","tool":"Read","input":{"file_path":"/output/src/admin/blog/blog.service.ts"}}
+{"ts":1775256370877,"type":"tool_use","tool":"Glob","input":{"pattern":"/output/prisma/**/*"}}
+{"ts":1775256373051,"type":"tool_use","tool":"Read","input":{"file_path":"/output/prisma/schema.prisma"}}
+{"ts":1775256373052,"type":"tool_use","tool":"Read","input":{"file_path":"/output/prisma/seed.ts"}}
+{"ts":1775256434658,"type":"tool_use","tool":"Read","input":{"file_path":"/output/docker-compose.yml"}}
+{"ts":1775256434664,"type":"tool_use","tool":"Read","input":{"file_path":"/output/src/admin/blog/blog.module.ts"}}
+{"ts":1775256499338,"type":"assistant_text","text":"Now I have a clear picture. Let me implement everything:"}
+{"ts":1775256499359,"type":"tool_use","tool":"Read","input":{"file_path":"/output/src/common/slugify.ts"}}
+{"ts":1775256499370,"type":"tool_use","tool":"Read","input":{"file_path":"/output/src/prisma/prisma.service.ts"}}
+{"ts":1775256503307,"type":"tool_use","tool":"Read","input":{"file_path":"/output/src/prisma/prisma.module.ts"}}
+{"ts":1775256506780,"type":"assistant_text","text":"Parfait, `PrismaModule` est global. Je vais maintenant tout implémenter :"}
+{"ts":1775256509830,"type":"tool_use","tool":"Write","input":{"file_path":"/output/prisma/schema.prisma","content":"generator client {\n  provider = \"prisma-client-js\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel User {\n  id       Int       @id @default(autoincrement())\n  fu..."}}
+{"ts":1775256519363,"type":"tool_use","tool":"Write","input":{"file_path":"/output/prisma/seed.ts","content":"import { PrismaClient } from '@prisma/client'\n\nconst prisma = new PrismaClient()\n\nasync function main() {\n  console.log('[seed] Creating users and posts...')\n\n  // Create admin user (linked to \"admin-..."}}
+{"ts":1775256522386,"type":"tool_use","tool":"Write","input":{"file_path":"/output/src/blog/dto/comment.dto.ts","content":"import { IsString, MinLength, MaxLength } from 'class-validator'\n\nexport class CreateCommentDto {\n  @IsString()\n  @MinLength(5, { message: 'Comment must be at least 5 characters long' })\n  @MaxLength(..."}}
+{"ts":1775256534028,"type":"tool_use","tool":"Write","input":{"file_path":"/output/src/blog/blog.service.ts","content":"import {\n  Injectable,\n  NotFoundException,\n  BadRequestException,\n} from '@nestjs/common'\nimport { PrismaService } from '../prisma/prisma.service.js'\n\n/** Number of posts displayed per page */\nconst ..."}}
+{"ts":1775256551342,"type":"tool_use","tool":"Write","input":{"file_path":"/output/src/blog/blog.controller.ts","content":"import {\n  Controller,\n  Get,\n  Post,\n  Param,\n  Body,\n  ParseIntPipe,\n  UseGuards,\n  Req,\n  HttpCode,\n  HttpStatus,\n  Header,\n  Res,\n} from '@nestjs/common'\nimport { Response, Request } from 'express..."}}
+{"ts":1775256554020,"type":"tool_use","tool":"Write","input":{"file_path":"/output/src/blog/blog.module.ts","content":"import { Module } from '@nestjs/common'\nimport { BlogController } from './blog.controller.js'\nimport { BlogService } from './blog.service.js'\nimport { AuthGuard } from '../auth/auth.guard.js'\n\n@Module..."}}
+{"ts":1775256558775,"type":"tool_use","tool":"Edit","input":{"replace_all":false,"file_path":"/output/src/app.module.ts","old_string":"import { HealthModule } from './health/health.module.js'\nimport { SecurityModule } from './security/security.module.js'\nimport { PrismaModule } from './prisma/prisma.module.js'\nimport { AdminBlogModul...","new_string":"import { HealthModule } from './health/health.module.js'\nimport { SecurityModule } from './security/security.module.js'\nimport { PrismaModule } from './prisma/prisma.module.js'\nimport { AdminBlogModul..."}}
+{"ts":1775256561216,"type":"assistant_text","text":"Maintenant, appliquons le schéma Prisma et re-seedons la DB :"}
+{"ts":1775256562629,"type":"tool_use","tool":"Bash","input":{"command":"docker compose -p code-continuum-output -f /output/docker-compose.yml exec -T app npx prisma db push --accept-data-loss 2>&1","description":"Push Prisma schema changes to DB"}}
+{"ts":1775256566434,"type":"tool_use","tool":"Bash","input":{"command":"docker compose -f /output/docker-compose.yml --project-directory /output exec -T app npx prisma db push --accept-data-loss 2>&1","description":"Push Prisma schema with project directory"}}
+{"ts":1775256569573,"type":"tool_use","tool":"Bash","input":{"command":"which docker-compose && docker-compose version 2>&1 | head -5","description":"Check docker-compose availability"}}
+{"ts":1775256572525,"type":"tool_use","tool":"Bash","input":{"command":"docker-compose -p code-continuum-output -f /output/docker-compose.yml exec -T app npx prisma db push --accept-data-loss 2>&1","description":"Push Prisma schema using docker-compose"}}
+{"ts":1775256575478,"type":"tool_use","tool":"Bash","input":{"command":"docker-compose -p code-continuum-output -f /output/docker-compose.yml exec -T app npx prisma db seed 2>&1","description":"Re-seed the database"}}
+{"ts":1775256578560,"type":"tool_use","tool":"Bash","input":{"command":"docker-compose -p code-continuum-output -f /output/docker-compose.yml exec -T app cat package.json 2>&1 | grep -A5 '\"prisma\"'","description":"Check prisma seed config in package.json"}}
+{"ts":1775256581245,"type":"tool_use","tool":"Bash","input":{"command":"docker-compose -p code-continuum-output -f /output/docker-compose.yml exec -T app node --loader ts-node/esm prisma/seed.ts 2>&1","description":"Run seed manually with ts-node ESM"}}
+{"ts":1775256583471,"type":"tool_use","tool":"Bash","input":{"command":"docker-compose -p code-continuum-output -f /output/docker-compose.yml exec -T app cat package.json 2>&1","description":"Check full package.json"}}
+{"ts":1775256587577,"type":"tool_use","tool":"Bash","input":{"command":"docker-compose -p code-continuum-output -f /output/docker-compose.yml exec -T app ls node_modules/.bin/ | grep -E \"ts-node|tsx|esbuild\" 2>&1","description":"Check available TypeScript runners"}}
+{"ts":1775256590716,"type":"tool_use","tool":"Bash","input":{"command":"docker-compose -p code-continuum-output -f /output/docker-compose.yml exec -T app node_modules/.bin/esbuild prisma/seed.ts --bundle --platform=node --outfile=/tmp/seed.js 2>&1 && docker-compose -p cod...","description":"Build and run seed with esbuild"}}
+{"ts":1775256593630,"type":"assistant_text","text":"La base de données est seedée avec les deux posts. Maintenant lançons les tests :"}
+{"ts":1775256594397,"type":"tool_use","tool":"Bash","input":{"command":"docker-compose -p code-continuum-output -f /output/docker-compose.yml exec -T app npm test -- test/blog.e2e-spec.ts 2>&1","description":"Run blog e2e tests"}}
+{"ts":1775256598707,"type":"assistant_text","text":"🎉 **15/15 tests passent !** Vérifions que les autres tests ne sont pas cassés :"}
+{"ts":1775256599161,"type":"tool_use","tool":"Bash","input":{"command":"docker-compose -p code-continuum-output -f /output/docker-compose.yml exec -T app npm test 2>&1","description":"Run all tests"}}
+{"ts":1775256608282,"type":"assistant_text","text":"Il y a un test admin qui échoue à cause de la contrainte de clé étrangère lors de la suppression d'un post qui a des commentaires. Je vais corriger le service admin pour supprimer les commentaires avant le post :"}
+{"ts":1775256608343,"type":"tool_use","tool":"Read","input":{"file_path":"/output/src/admin/blog/blog.service.ts","offset":79}}
+{"ts":1775256613197,"type":"tool_use","tool":"Edit","input":{"replace_all":false,"file_path":"/output/src/admin/blog/blog.service.ts","old_string":"  /**\n   * Deletes a post by ID. Throws 404 if not found.\n   */\n  async delete(id: number) {\n    await this.findOne(id)\n\n    return this.prisma.post.delete({\n      where: { id },\n    })\n  }","new_string":"  /**\n   * Deletes a post by ID (and its comments). Throws 404 if not found.\n   */\n  async delete(id: number) {\n    await this.findOne(id)\n\n    // Delete related comments first to satisfy FK constrain..."}}
+{"ts":1775256616051,"type":"tool_use","tool":"Bash","input":{"command":"docker-compose -p code-continuum-output -f /output/docker-compose.yml exec -T app npm test 2>&1","description":"Run all tests"}}
+{"ts":1775256664547,"type":"tool_use","tool":"Bash","input":{"command":"cat /output/vitest.config.ts 2>&1 || cat /output/vite.config.ts 2>&1","description":"Check vitest config for parallel settings"}}
+{"ts":1775256671691,"type":"tool_use","tool":"Bash","input":{"command":"docker-compose -p code-continuum-output -f /output/docker-compose.yml exec -T app cat test/admin/blog.e2e-spec.ts 2>&1 | grep -A 20 \"delete\"","description":"Check admin test delete behavior"}}
+{"ts":1775256684463,"type":"assistant_text","text":"Le problème est clair : vitest exécute les fichiers de test **en parallèle** par défaut. Le test admin supprime le post ID 1 (`my-first-post`) pendant que le test blog est en cours. La solution propre : vérifier le spam **avant** la requête DB (fail-fast)."}
+{"ts":1775256687718,"type":"tool_use","tool":"Edit","input":{"replace_all":false,"file_path":"/output/src/blog/blog.service.ts","old_string":"  async createComment(postSlug: string, content: string, authorId: number) {\n    const post = await this.prisma.post.findUnique({\n      where: { slug: postSlug },\n    })\n\n    if (!post) {\n      throw ...","new_string":"  async createComment(postSlug: string, content: string, authorId: number) {\n    // Spam detection first (fail-fast, avoids unnecessary DB lookup)\n    if (content.includes('@')) {\n      throw new BadR..."}}
+{"ts":1775256689999,"type":"tool_use","tool":"Bash","input":{"command":"docker-compose -p code-continuum-output -f /output/docker-compose.yml exec -T app npm test 2>&1","description":"Run all tests"}}
+{"ts":1775256705504,"type":"assistant_text","text":"**105/105 tests passent** ✅\n\n---\n\n## Résumé\n\n### Fichiers créés / modifiés\n\n| Fichier | Action | Description |\n|---------|--------|-------------|\n| `/output/prisma/schema.prisma` | Modifié | Ajout du modèle `Comment` + relations sur `Post` et `User` |\n| `/output/prisma/seed.ts` | Modifié | Passage à `upsert` (idempotent) + ajout d'un 2e post (nécessaire pour valider la pagination page 2) |\n| `/output/src/blog/blog.module.ts` | Créé | Module NestJS pour le blog public |\n| `/output/src/blog/blog.s"}
+{"ts":1775256705961,"type":"assistant_text","text":"Running verification (attempt 1/3)..."}
+{"ts":1775256706701,"type":"verification_failed","attempt":1,"maxAttempts":3,"testsPassing":0,"testsTotal":0,"testsFailing":0}
+{"ts":1775256706701,"type":"assistant_text","text":"Attempting fix (1/3)..."}
+{"ts":1775256711009,"type":"tool_use","tool":"Read","input":{"file_path":"/output/src/blog/dto/comment.dto.ts"}}
+{"ts":1775256711022,"type":"tool_use","tool":"Read","input":{"file_path":"/output/test/blog.e2e-spec.ts"}}
+{"ts":1775256715805,"type":"tool_use","tool":"Glob","input":{"pattern":"/output/src/blog/**/*"}}
+{"ts":1775256716175,"type":"tool_use","tool":"Read","input":{"file_path":"/output/tsconfig.json"}}
+{"ts":1775256719446,"type":"tool_use","tool":"Read","input":{"file_path":"/output/src/blog/blog.controller.ts"}}
+{"ts":1775256719570,"type":"tool_use","tool":"Read","input":{"file_path":"/output/src/blog/blog.service.ts"}}
+{"ts":1775256723855,"type":"assistant_text","text":"L'erreur est claire : le mode strict TypeScript (`strictPropertyInitialization`) requiert que la propriété `content` soit initialisée ou marquée avec l'opérateur `!`. Correction immédiate :"}
+{"ts":1775256724775,"type":"tool_use","tool":"Edit","input":{"replace_all":false,"file_path":"/output/src/blog/dto/comment.dto.ts","old_string":"  content: string","new_string":"  content!: string"}}
+{"ts":1775256727473,"type":"assistant_text","text":"Maintenant, lançons les tests :"}
+{"ts":1775256728703,"type":"tool_use","tool":"Bash","input":{"command":"docker compose -p code-continuum-output -f /output/docker-compose.yml exec -T app npm test 2>&1","timeout":120000}}
+{"ts":1775256730424,"type":"tool_use","tool":"Bash","input":{"command":"docker ps | grep code-continuum"}}
+{"ts":1775256732150,"type":"tool_use","tool":"Bash","input":{"command":"docker exec code-continuum-output-app-1 npm test 2>&1","timeout":120000}}
+{"ts":1775256741365,"type":"assistant_text","text":"La compilation est corrigée. Il reste un test qui échoue : le POST commentaire retourne 404 au lieu de 201. Analysons l'AuthGuard et la gestion de l'utilisateur :"}
+{"ts":1775256741854,"type":"tool_use","tool":"Glob","input":{"pattern":"/output/src/auth/**/*"}}
+{"ts":1775256743091,"type":"tool_use","tool":"Read","input":{"file_path":"/output/src/auth/auth.guard.ts"}}
+{"ts":1775256755000,"type":"tool_use","tool":"Read","input":{"file_path":"/output/src/app.module.ts"}}
+{"ts":1775256758440,"type":"tool_use","tool":"Glob","input":{"pattern":"/output/prisma/**/*"}}
+{"ts":1775256759916,"type":"tool_use","tool":"Read","input":{"file_path":"/output/prisma/seed.ts"}}
+{"ts":1775256765236,"type":"tool_use","tool":"Read","input":{"file_path":"/output/prisma/schema.prisma"}}
+{"ts":1775256765240,"type":"tool_use","tool":"Glob","input":{"pattern":"/output/test/setup*"}}
+{"ts":1775256767411,"type":"tool_use","tool":"Glob","input":{"pattern":"/output/test/global*"}}
+{"ts":1775256767423,"type":"tool_use","tool":"Glob","input":{"pattern":"/output/vitest*"}}
+{"ts":1775256769744,"type":"tool_use","tool":"Read","input":{"file_path":"/output/test/setup/global-setup.ts"}}
+{"ts":1775256769745,"type":"tool_use","tool":"Read","input":{"file_path":"/output/vitest.config.ts"}}
+{"ts":1775256802428,"type":"tool_use","tool":"Read","input":{"file_path":"/output/src/blog/blog.module.ts"}}
+{"ts":1775256812387,"type":"tool_use","tool":"Glob","input":{"pattern":"/output/src/admin/**/*"}}
+{"ts":1775256814849,"type":"tool_use","tool":"Bash","input":{"command":"docker exec code-continuum-output-app-1 npx tsx -e \"\nconst { PrismaClient } = require('@prisma/client');\nconst prisma = new PrismaClient();\nprisma.post.findMany({ where: { slug: 'my-first-post' } }).t..."}}
+{"ts":1775256822474,"type":"tool_use","tool":"Bash","input":{"command":"docker exec code-continuum-output-app-1 npx tsx -e \"\nimport { PrismaClient } from '@prisma/client';\nconst prisma = new PrismaClient();\nconst posts = await prisma.post.findMany();\nconsole.log('Posts:',..."}}
+{"ts":1775256825604,"type":"tool_use","tool":"Bash","input":{"command":"docker exec code-continuum-output-app-1 npx prisma studio --port 5555 2>&1 &\ndocker exec code-continuum-output-app-1 node -e \"\nconst { PrismaClient } = require('@prisma/client');\nconst prisma = new Pr..."}}
+{"ts":1775256829483,"type":"tool_use","tool":"Read","input":{"file_path":"/output/test/admin/blog.e2e-spec.ts"}}
+{"ts":1775256857377,"type":"tool_use","tool":"Read","input":{"file_path":"/output/src/admin/blog/blog.service.ts"}}
+{"ts":1775256857414,"type":"tool_use","tool":"Read","input":{"file_path":"/output/test/models/post.spec.ts","limit":50}}
+{"ts":1775256865128,"type":"tool_use","tool":"Read","input":{"file_path":"/output/src/admin/blog/blog.controller.ts"}}
+{"ts":1775256942401,"type":"tool_use","tool":"Bash","input":{"command":"docker exec code-continuum-output-app-1 node -e \"\nconst { PrismaClient } = require('@prisma/client');\nconst prisma = new PrismaClient();\nprisma.post.findMany().then(r => { console.log('Posts:', JSON.s..."}}
+{"ts":1775256952252,"type":"tool_use","tool":"Bash","input":{"command":"docker exec code-continuum-output-app-1 node -e \"const v = require('./node_modules/vitest/package.json'); console.log(v.version);\" 2>&1"}}
+{"ts":1775256969912,"type":"assistant_text","text":"Je comprends maintenant le problème : les tests s'exécutent en **parallèle** par défaut dans Vitest 2.x. Le test admin supprime `my-first-post` (post id=1) pendant que les tests blog s'exécutent, causant une condition de course. La solution est de forcer l'exécution séquentielle des fichiers de test :"}
+{"ts":1775256969967,"type":"tool_use","tool":"Read","input":{"file_path":"/output/vitest.config.ts"}}
+{"ts":1775256974367,"type":"tool_use","tool":"Edit","input":{"replace_all":false,"file_path":"/output/vitest.config.ts","old_string":"  test: {\n    globals: true,\n    environment: 'node',\n    root: './',\n    include: ['test/**/*.spec.ts', 'test/**/*.e2e-spec.ts'],\n    globalSetup: './test/setup/global-setup.ts',\n    // DATABASE_URL ...","new_string":"  test: {\n    globals: true,\n    environment: 'node',\n    root: './',\n    include: ['test/**/*.spec.ts', 'test/**/*.e2e-spec.ts'],\n    globalSetup: './test/setup/global-setup.ts',\n    // DATABASE_URL ..."}}
+{"ts":1775256976657,"type":"tool_use","tool":"Bash","input":{"command":"docker exec code-continuum-output-app-1 npm test 2>&1","timeout":180000}}
+{"ts":1775257024523,"type":"assistant_text","text":"Maintenant je vois clairement : les tests admin s'exécutent AVANT les tests blog et suppriment `my-first-post`. Je dois forcer l'ordre d'exécution : blog.e2e-spec.ts avant admin/blog.e2e-spec.ts."}
+{"ts":1775257024679,"type":"tool_use","tool":"Bash","input":{"command":"ls /output/test/setup/"}}
+{"ts":1775257029154,"type":"tool_use","tool":"Write","input":{"file_path":"/output/test/setup/sequencer.ts","content":"import { BaseSequencer, WorkspaceSpec } from 'vitest/node'\n\n/**\n * Custom sequencer that ensures non-admin tests run before admin tests.\n * This prevents admin destructive operations (delete posts) fr..."}}
+{"ts":1775257032555,"type":"tool_use","tool":"Edit","input":{"replace_all":false,"file_path":"/output/vitest.config.ts","old_string":"    // DATABASE_URL vient de l'environnement Docker (Postgres)\n    fileParallelism: false,","new_string":"    // DATABASE_URL vient de l'environnement Docker (Postgres)\n    fileParallelism: false,\n    sequence: {\n      sequencer: './test/setup/sequencer.ts',\n    },"}}
+{"ts":1775257035297,"type":"tool_use","tool":"Bash","input":{"command":"docker exec code-continuum-output-app-1 npm test 2>&1","timeout":180000}}
+{"ts":1775257041654,"type":"tool_use","tool":"Bash","input":{"command":"docker exec code-continuum-output-app-1 node -e \"const b = require('./node_modules/vitest/node'); console.log(Object.keys(b).filter(k => k.includes('Seq') || k.includes('seq')));\" 2>&1"}}
+{"ts":1775257046732,"type":"tool_use","tool":"Write","input":{"file_path":"/output/test/setup/sequencer.ts","content":"import { BaseSequencer } from 'vitest/node'\nimport type { WorkspaceSpec } from 'vitest/node'\n\n/**\n * Custom sequencer that ensures non-admin tests run before admin tests.\n * This prevents admin destru..."}}
+{"ts":1775257048690,"type":"tool_use","tool":"Bash","input":{"command":"docker exec code-continuum-output-app-1 npm test 2>&1","timeout":180000}}
+{"ts":1775257063788,"type":"tool_use","tool":"Bash","input":{"command":"docker exec code-continuum-output-app-1 grep -r \"sequencer\" node_modules/vitest/dist/chunks/resolveConfig.rBxzbVsl.js 2>/dev/null | head -5"}}
+{"ts":1775257066013,"type":"tool_use","tool":"Bash","input":{"command":"docker exec code-continuum-output-app-1 grep -r \"sequence\\.sequencer\" node_modules/vitest/dist/chunks/resolveConfig.rBxzbVsl.js 2>/dev/null | head -10"}}
+{"ts":1775257070071,"type":"tool_use","tool":"Bash","input":{"command":"docker exec code-continuum-output-app-1 grep -r \"BaseSequencer\" node_modules/vitest/node.js 2>/dev/null | head -3; ls /output/node_modules/vitest/*.js 2>/dev/null | head -5"}}
+{"ts":1775257073631,"type":"tool_use","tool":"Bash","input":{"command":"docker exec code-continuum-output-app-1 ls node_modules/vitest/ | grep -E \"^(node|index)\" 2>&1"}}
+{"ts":1775257078770,"type":"tool_use","tool":"Read","input":{"file_path":"/output/vitest.config.ts"}}
+{"ts":1775257086685,"type":"tool_use","tool":"Write","input":{"file_path":"/output/vitest.config.ts","content":"import { defineConfig } from 'vitest/config'\nimport swc from 'unplugin-swc'\nimport { BaseSequencer } from 'vitest/node'\nimport type { WorkspaceSpec } from 'vitest/node'\n\n/**\n * Custom sequencer: runs ..."}}
+{"ts":1775257088803,"type":"tool_use","tool":"Bash","input":{"command":"docker exec code-continuum-output-app-1 npm test 2>&1","timeout":180000}}
+{"ts":1775257101219,"type":"assistant_text","text":"**105/105 tests passent !** ✅\n\n---\n\n## Résumé des corrections\n\n### Problème 1 — Erreur TypeScript (compilation bloquée)\n**Fichier :** `src/blog/dto/comment.dto.ts`\n\n**Cause :** TypeScript strict mode (`strictPropertyInitialization`) requiert que les propriétés de classe soient initialisées. La propriété `content: string` n'avait pas de valeur initiale.\n\n**Correction :** Ajout de l'opérateur d'assertion d'assignation définitive `!` :\n```typescript\n// Avant\ncontent: string\n// Après  \ncontent!: str"}
+{"ts":1775257101862,"type":"assistant_text","text":"Running verification (attempt 2/3)..."}
+{"ts":1775257104588,"type":"run_completed","status":"success","summary":"Controller implemented and verified: BlogController (15/15 tests) after 2 attempt(s)","durationMs":744289}

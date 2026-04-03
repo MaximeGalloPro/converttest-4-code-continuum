@@ -1,0 +1,34 @@
+{
+  "controllers": {
+    "Admin\\BlogController": {
+      "test_file": "/output/test/admin/blog.e2e-spec.ts",
+      "generated_at": "2026-04-03T10:00:00Z"
+    },
+    "BlogController": {
+      "test_file": "/output/test/blog.e2e-spec.ts",
+      "generated_at": "2026-04-03T10:00:01Z"
+    },
+    "SecurityController": {
+      "test_file": "/output/test/security.e2e-spec.ts",
+      "generated_at": "2026-04-03T10:00:02Z"
+    }
+  },
+  "entities": {
+    "Comment": {
+      "test_file": "/output/test/models/comment.spec.ts",
+      "generated_at": "2026-04-03T10:00:03Z"
+    },
+    "Post": {
+      "test_file": "/output/test/models/post.spec.ts",
+      "generated_at": "2026-04-03T10:00:04Z"
+    },
+    "Tag": {
+      "test_file": "/output/test/models/tag.spec.ts",
+      "generated_at": "2026-04-03T10:00:05Z"
+    },
+    "User": {
+      "test_file": "/output/test/models/user.spec.ts",
+      "generated_at": "2026-04-03T10:00:06Z"
+    }
+  }
+}

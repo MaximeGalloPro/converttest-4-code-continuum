@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-04-03T09:53:35.755Z",
+  "total_items": 7,
+  "order": [
+    {
+      "type": "entity",
+      "name": "User",
+      "level": 0,
+      "depends_on": [],
+      "reason": "Base entity (no dependencies)"
+    },
+    {
+      "type": "entity",
+      "name": "Tag",
+      "level": 0,
+      "depends_on": [],
+      "reason": "Base entity (no dependencies)"
+    },
+    {
+      "type": "entity",
+      "name": "Post",
+      "level": 1,
+      "depends_on": [
+        "User",
+        "Comment",
+        "Tag"
+      ],
+      "reason": "Depends on: User, Comment, Tag"
+    },
+    {
+      "type": "entity",
+      "name": "Comment",
+      "level": 2,
+      "depends_on": [
+        "Post",
+        "User"
+      ],
+      "reason": "Depends on: Post, User"
+    },
+    {
+      "type": "controller",
+      "name": "SecurityController",
+      "level": 3,
+      "depends_on": [],
+      "reason": "No entity dependencies"
+    },
+    {
+      "type": "controller",
+      "name": "Admin\\BlogController",
+      "level": 4,
+      "depends_on": [
+        "Post",
+        "User"
+      ],
+      "reason": "Uses: Post, User"
+    },
+    {
+      "type": "controller",
+      "name": "BlogController",
+      "level": 5,
+      "depends_on": [
+        "Post",
+        "Comment"
+      ],
+      "reason": "Uses: Post, Comment"
+    }
+  ]
+}
